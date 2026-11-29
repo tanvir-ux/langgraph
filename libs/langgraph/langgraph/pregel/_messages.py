@@ -520,7 +520,7 @@ def _messages_delta_reducer(
 # that identify a dict as a message. Checked before coercing to BaseMessage so
 # we don't accidentally touch unrelated dicts that happen to have a "role" key.
 _MESSAGE_ROLES: frozenset[str] = frozenset(
-    {"user", "human", "assistant", "ai", "tool", "system", "function"}
+    {"user", "human", "assistant", "ai", "tool", "system", "developer", "function"}
 )
 _MESSAGE_TYPES: frozenset[str] = frozenset(
     {"human", "ai", "tool", "system", "function", "remove"}

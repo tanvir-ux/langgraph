@@ -151,6 +151,18 @@ def test_delta_channel_dict_style_message_gets_stable_id() -> None:
     )
 
 
+def test_delta_channel_developer_message_dict_gets_stable_id() -> None:
+    """OpenAI's `developer` role is a message dict like `system`."""
+    graph = _build_graph(InMemorySaver())
+    config = {"configurable": {"thread_id": "t"}}
+
+    graph.invoke({"messages": [{"role": "developer", "content": "hello"}]}, config)
+
+    first, second = _hello_ids(graph, config)
+    assert first, "the message should get a UUID"
+    assert first == second, "its id must be the same on every read"
+
+
 @pytest.mark.parametrize("container", [list, tuple])
 def test_delta_channel_message_in_an_overwrite_gets_stable_id(container: type) -> None:
     graph = _build_graph(InMemorySaver())
@@ -363,6 +375,9 @@ MESSAGES_CHANNELS = [
     "write",
     [
         pytest.param(lambda: [{"role": "user", "content": "hello"}], id="dict"),
+        pytest.param(
+            lambda: [{"role": "developer", "content": "hello"}], id="developer dict"
+        ),
         pytest.param(lambda: [("user", "hello")], id="tuple"),
         pytest.param(lambda: "hello", id="bare string"),
     ],
@@ -469,6 +484,9 @@ def test_one_message_in_an_overwrite_stays_one_message(
     [
         pytest.param(lambda: [HumanMessage("hello")], id="message"),
         pytest.param(lambda: [{"role": "user", "content": "hello"}], id="dict"),
+        pytest.param(
+            lambda: [{"role": "developer", "content": "hello"}], id="developer dict"
+        ),
         pytest.param(lambda: "hello", id="bare string"),
     ],
 )
